@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Personal Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div style="padding: 10px; text-align: right;">
+    <button onclick="toggleDarkMode()" class="btn btn--secondary">🌓 Light/Dark</button>
+    <button onclick="sortTasks()" class="btn btn--secondary">🔢 Sort A-Z</button>
+    <button onclick="changePomodoro()" class="btn btn--secondary">⏱️ Set Timer</button>
+</div>
+    <main class="dashboard">
+
+      <!-- Greeting Widget -->
+      <section class="widget widget--greeting" aria-label="Greeting">
+        <div id="greeting-message" class="greeting__message" aria-live="polite"></div>
+        <div id="greeting-time" class="greeting__time" aria-live="polite"></div>
+        <div id="greeting-date" class="greeting__date" aria-live="polite"></div>
+      </section>
+
+      <!-- Focus Timer Widget -->
+      <section class="widget widget--timer" aria-label="Focus Timer">
+        <h2 class="widget__title">Focus Timer</h2>
+        <div id="timer-display" class="timer__display" aria-live="polite" aria-atomic="true">25:00</div>
+        <div id="timer-status" class="timer__status" aria-live="polite"></div>
+        <div class="timer__controls">
+          <button id="timer-start" class="btn btn--primary" type="button">Start</button>
+          <button id="timer-stop" class="btn btn--secondary" type="button">Stop</button>
+          <button id="timer-reset" class="btn btn--ghost" type="button">Reset</button>
+        </div>
+      </section>
+
+      <!-- To-Do List Widget -->
+      <section class="widget widget--todo" aria-label="To-Do List">
+        <h2 class="widget__title">To-Do</h2>
+        <form id="todo-form" class="todo__form" novalidate>
+          <label for="todo-input" class="sr-only">New task</label>
+          <input
+            id="todo-input"
+            class="input"
+            type="text"
+            placeholder="Add a task…"
+            autocomplete="off"
+            aria-label="New task text"
+          />
+          <button class="btn btn--primary" type="submit">Add</button>
+        </form>
+        <ul id="todo-list" class="todo__list" aria-label="Task list"></ul>
+      </section>
+
+      <!-- Quick Links Widget -->
+      <section class="widget widget--links" aria-label="Quick Links">
+        <h2 class="widget__title">Quick Links</h2>
+        <div id="links-list" class="links__list" role="list" aria-label="Saved links"></div>
+        <form id="links-form" class="links__form" novalidate>
+          <div class="links__form-row">
+            <label for="link-label-input" class="sr-only">Link label</label>
+            <input
+              id="link-label-input"
+              class="input"
+              type="text"
+              placeholder="Label"
+              autocomplete="off"
+              aria-label="Link label"
+            />
+            <label for="link-url-input" class="sr-only">Link URL</label>
+            <input
+              id="link-url-input"
+              class="input"
+              type="url"
+              placeholder="https://example.com"
+              autocomplete="off"
+              aria-label="Link URL"
+            />
+            <button class="btn btn--primary" type="submit">Add</button>
+          </div>
+          <div id="links-validation" class="links__validation" role="alert" aria-live="polite"></div>
+        </form>
+      </section>
+
+    </main>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
